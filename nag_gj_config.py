@@ -1,5 +1,5 @@
 failure_email_body = """
-    Project Name  :  av-edm,
+    Project Name  :  nag-project,
     Job Name  :  {job_name},
     Job RunDate  :  {run_date},
     Job Status  :  Failure ,
@@ -9,7 +9,7 @@ failure_email_body = """
 
 
 success_email_body = """
-    Project Name  :  av-edm,
+    Project Name  :  nag-project,
     Job Name  :  {job_name},
     Job RunDate  :  {run_date},
     Job Status  :  Success,
@@ -17,7 +17,7 @@ success_email_body = """
 """
 
 LOG_FILES = {
-    "log_grp"  : "av-edm/aws/glue",
+    "log_grp"  : "log/aws/glue",
     
 }
 
@@ -32,16 +32,17 @@ def update_stmt(trg_schema,audit_tbl,load_end_timestamp,session_id,job_status,la
     return f"""update {trg_schema}.{audit_tbl} set job_status = '{job_status}', end_time = '{load_end_timestamp}', 
              last_load_date ='{last_load_dttm}', records_processed = '{row_count}' where session_id = '{session_id}'"""                                                    
 
-sns_arn = "arn:aws:sns:us-east-1:395527390279:av-edm-cgdcd-alarm-dev"
-rpt_secret_key = "av-edm/Informatica/RDS_DEV"
-one_fa_secret_key = "av-edm-1fa-db-qa-credentials"
+sns_arn = "arn:aws:sns:us-east-1:xxxxxxxx:nag-sns-alarm"
+src_secret_key = "src_aws_secret_key"
+trg_secret_key = "trg_aws_secret_key"
 region = "us-east-1"
-project_name = "EDM"
-src_schema = 'edm_raw'
-trg_schema = 'edm_raw'
+project_name = "nag_project"
+src_schema = 'src_raw'
+trg_schema = 'trg_raw'
 audit_table = 'job_audit_log'
 default_date = "2099-01-01 00:00:00.000" 
 asset_fa_ge_cfmdx_aircraft ={
-            "delete_query" : "delete from edm_raw.asset_fa_ge_cfmdx_aircraft_rpt;",
-            "trg_table"    : "asset_fa_ge_cfmdx_aircraft_rpt"                     
+            "delete_query" : "delete from trg_raw.trg_table_name;",
+            "trg_table"    : "trg_table_name"                     
 }
+
