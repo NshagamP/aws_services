@@ -1,9 +1,9 @@
 
-**Glue scripts for JDBC BDs**
+**Glue scripts for JDBC DBs**
 ------------------------------
-The nag_glue_main_job.py implemented as a framework for the Glue psark jobs, the job will connect the JDBC DBs and pull the data from tables based on SQL queries 
+The nag_glue_main_job.py implemented as a framework for the Glue spark jobs, the job will connect the JDBC DBs and pull the data from tables based on SQL queries 
 which mentioned in the src sql config file,
-the mail glue job will call the below module files to operate services for the secret values and cloudWatch logs, SNS email notifications to end users, and audi_details logic for the jobs.
+the mail glue job will call the below module files to operate services for the secret values and CloudWatch logs, SNS email notifications to end users, and audi_details logic for the jobs.
 
 1) nag_secret_key_values
 2) nag_cloudwatch_logging
@@ -20,11 +20,11 @@ Below 2 lambda functions integrated with API gateway, fetch the data based on pa
 1) api-Oauth-lambda.py
 2) rds-data-extract-lamda with API gateway.py
 
-The lambda api-Oauth-lambda.py will check the token authentications and generate the IAM policy for API Gateway to invoke the Lambda to execute the rds-data-extract-lamda with API gateway.py lambda functions to fetch the data from the RDS database, if the token is valid then the api-Oauth-lambda.py with generate the allow policy, if the token is not valida the the lambda will generate the deny policy for API gateway to invoke the data extration lambda.
+The lambda api-Oauth-lambda.py will check the token authentications and generate the IAM policy for API Gateway to invoke the Lambda to execute the rds-data-extract-lamda with API gateway.py lambda functions to fetch the data from the RDS database, if the token is valid then the api-Oauth-lambda.py with generate the allow policy, if the token is not valid the lambda will generate the deny policy for API gateway to invoke the data extraction lambda.
 
 
 **Lambda for cross region**
 ----------------------------
 
-The lambda Gov_redhift-lambda-unload-GC-CC.py will move the data from Gov cloud redshift tables to commerial cloud s3 by using the unload commend.
-it unload the multiple tables data to s3 by parsing those tables in Event JSON
+The lambda Gov_redhift-lambda-unload-GC-CC.py will move the data from Gov cloud redshift tables to commercial cloud s3 by using the unload commend.
+it unloads the multiple tables data to s3 by parsing those tables in Event JSON
