@@ -3,7 +3,7 @@ import json
 
 def token_authentication(authonticationtoken,client_id,client_secret):    
 
-    #url = f"https://auth.sso.geaerospace.com/fss/as/introspect.oauth2?token={authonticationtoken}&client_id={client_id}&client_secret={client_secret}"
+    #url = f"https://auth.sso.xxxxxxxx.com/intro.oauth2?token={authonticationtoken}&client_id={client_id}&client_secret={client_secret}"
     #headers = {}
 
     #response = requests.request("POST", url, headers=headers)
@@ -25,7 +25,7 @@ def token_authentication(authonticationtoken,client_id,client_secret):
         'statusCode': 200,
         'body': json.loads(response_return)
            }
-methodArn= 'arn:aws:execute-api:us-east-1:395527390279:xyzutztoa9/*/*'
+methodArn= 'arn:aws:execute-api:us-east-1:project_id:xyzutztoa9/*/*'
 
 def lambda_handler(event, context):
     # Access individual headers
@@ -79,4 +79,5 @@ def generatePolicy(principalId, effect, resource):
                                     "booleanKey": True
                                                       }
     authResponse_JSON = json.dumps(authResponse)
+
     return authResponse_JSON
