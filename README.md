@@ -1,3 +1,4 @@
+<img width="1111" height="739" alt="image" src="https://github.com/user-attachments/assets/46ec4692-147c-4454-b3b6-e6febc8ef31a" />
 
 **Glue scripts for JDBC DBs**
 ------------------------------
@@ -14,6 +15,7 @@ the mail glue job will call the below module files to operate services for the s
 
 **Lambda for API Gateway integration**
 -------------------------------------
+<img width="1100" height="614" alt="image" src="https://github.com/user-attachments/assets/23b9062a-575d-470a-9cde-647d395085ac" />
 
 Below 2 lambda functions integrated with API gateway, fetch the data based on parameters, headers which mentioned in the request and send the response to end users as a json recors.
 
