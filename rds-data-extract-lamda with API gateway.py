@@ -1,13 +1,23 @@
 import json
 import pg8000
 from datetime import date, datetime
+from av_edm_secret_key_values import get_credentials
+import av_edm_raw_config as config
 
+pg_secret_key = config.rpt_secret_key
+trg_secret_values,trg_jdbc_url,trg_connection_properties = get_credentials(pg_secret_key)
+
+pg_username = trg_secret_values['username']
+pg_password = trg_secret_values['password']
+pg_database = trg_secret_values['dbname']
+pg_port = trg_secret_values['port'] 
+pg_host = trg_secret_values['host']
 # Aurora PostgreSQL database connection settings
-db_host = 'apgaedmd1.cluster-cxiwh4yzzpeo.us-east-1.rds.amazonaws.com'
-db_user = 'edm_raw_owner'
-db_password = 'EDMDevTeam2024$'
-db_name = 'postgres'
-db_port = 5432
+db_host = pg_host
+db_user = pg_username
+db_password = pg_password
+db_name = pg_database
+db_port = pg_port
 
 def convert_to_serializable(data):
     """Convert query results to a JSON-serializable format."""
@@ -24,10 +34,18 @@ def convert_to_serializable(data):
 
 def lambda_handler(event, context):
     connection = None
-    where_condition = event['where_condition']
     print(event)
+    if 'limit' not in event:
+        limit = 100
+    elif 'limit' in event and event['limit'] is not None:
+        limit = event['limit']
+    elif event['limit'] =="":
+        limit = 100
+    else:
+        limit = 100
+    print(limit)    
     #print(event.get['where_condition'])
-    #where_condition = '747-200'
+    #where_condition = ''
     try:
         # Connect to Aurora PostgreSQL database
         connection = pg8000.connect(
@@ -42,22 +60,7 @@ def lambda_handler(event, context):
         with connection.cursor() as cursor:
             # Execute a simple query to test the connection
             cursor.execute(f'''
-               select record_seq,
-                      faa_aircraft_type,
-                      epd_engine_model,
-                      epd_engine_series,
-                      epd_engine_type,
-                      epd_engine_manufacturer,
-                      epd_engine_family,
-                      ifs_engine_model,
-                      ifs_engine_series,
-                      ifs_thrust,
-                      epd_engine_line,
-                      tcds_model,
-                      faa_cert_basis_group,
-                      created
-                      from edm_raw.engine_series_aircraft_reference                      
-                       where faa_aircraft_type ='{where_condition}' ''')
+            select * from table_name limit {limit} ''')
             
             # Convert the result to a JSON-serializable format
             result = cursor.fetchall()
