@@ -20,10 +20,7 @@ rs_host = redshift_secret_values['hostname']
 #rs_secretaccesskey = redshift_secret_values['secretaccesskey']
 rs_accesskey = 'xxxxxxxxx'
 rs_secretaccesskey = 'xxxxxxxxx'
-#query = 'select * from ebom_base.ego_geae_eng_fam_mst_agv'
-#s3_path = 's3://av-edm-s3-staging-dev/av-edm-gov-redshift-data/gg-dos-cons-wh/ebom_base/EBOM_SHOP_PART_MASTER/'
-#s3_path = 's3://av-edm-s3-staging-dev/av-edm-gov-redshift-data/gg-dos-cons-wh/ebom_base/ebom_engine_family/'
-#s3_path = 's3://av-edm-s3-staging-dev/av-edm-gov-redshift-data/gg-dos-cons-wh/ebom_base/ego_geae_eng_fam_mst_agv/'
+#query = 'select * from table _name'
 #print("query",query)
 
 
@@ -53,7 +50,7 @@ def lambda_handler(event, context):
         for src_table in src_tables:
             query_stmt = f'select * from {src_Schema}.{src_table}'
             print("query Statement",query_stmt)
-            s3_path = f's3://av-edm-s3-staging-dev/av-edm-gov-redshift-data/gg-dos-cons-wh/{src_Schema}/{src_table}/'
+            s3_path = f's3://file_path/{src_Schema}/{src_table}/'
             print("s3_path",s3_path)
             # Connect to Redshift database
             print("Connect to Redshift database")
@@ -72,4 +69,5 @@ def lambda_handler(event, context):
         if connection is not None:
             connection.close()
        
+
           
