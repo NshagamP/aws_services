@@ -28,5 +28,5 @@ The lambda api-Oauth-lambda.py will check the token authentications and generate
 **Lambda for cross region**
 ----------------------------
 
-The lambda Gov_redhift-lambda-unload-GC-CC.py will move the data from Gov cloud redshift tables to commercial cloud s3 by using the unload commend.
+The lambda redhift-lambda-unload.py will move the data from Gov cloud redshift tables to commercial cloud s3 by using the unload commend.
 it unloads the multiple tables data to s3 by parsing those tables in Event JSON
