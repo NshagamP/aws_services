@@ -3,7 +3,7 @@ import pg8000
 from datetime import date, datetime
 
 # Aurora PostgreSQL database connection settings
-db_host = 'apgaedmd1.cluster-cxiwh4yzzpeo.us-east-1.rds.amazonaws.com'
+db_host = 'host_name'
 db_user = 'sso***'
 db_password = ''
 db_name = 'postgres'
@@ -38,37 +38,7 @@ def lambda_handler(event, context):
         with connection.cursor() as cursor:
             # Execute a simple query to test the connection
             cursor.execute('''
-               SELECT canonical_engine_family, 
-                canonical_engine_model, 
-                canonical_engine_series, 
-                canonical_aircraft_type, 
-                airframer, 
-                thrust_rating_lbf, 
-                min_rating_lbf, 
-                max_rating_lbf, 
-                rating_uom, 
-                rating_method, 
-                crosswalk_source, 
-                source_engine_family, 
-                source_engine_model, 
-                source_engine_series, 
-                source_aircraft_type, 
-                faa_approved_type, 
-                marketing_name, 
-                crosswalk_effective_date, 
-                crosswalk_end_date, 
-                crosswalk_active, 
-                mapped_by, 
-                crosswalk_last_updated, 
-                "comments", 
-                variant_id, 
-                thrust_effective_date, 
-                thrust_end_date, 
-                thrust_active, 
-                created_by, 
-                thrust_last_updated, 
-                thrust_notes
-                FROM edm_raw.vw_engine_series_with_thrust_test;
+               SELECT * FROM table_name;
             ''')
             
             # Convert the result to a JSON-serializable format
@@ -93,3 +63,4 @@ def lambda_handler(event, context):
     finally:
         if connection is not None:
             connection.close()
+
