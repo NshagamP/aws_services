@@ -1,0 +1,41 @@
+{
+  "dataset": "CUSTOMERS",
+  "total_rows": 100,
+  "passed_rows": 100,
+  "failed_rows": 0,
+  "checks_applied": 7,
+  "check_breakdown": {
+    "Customer Id::apply_char_length_alphanumeric_check": {
+      "passed": 100,
+      "failed": 0
+    },
+    "Index::apply_char_length_numeric_check": {
+      "passed": 100,
+      "failed": 0
+    },
+    "Index::apply_numeric_check": {
+      "passed": 100,
+      "failed": 0
+    },
+    "First Name::apply_char_length_check": {
+      "passed": 100,
+      "failed": 0
+    },
+    "Last Name::apply_char_length_check": {
+      "passed": 100,
+      "failed": 0
+    },
+    "Subscription Date::apply_date_format_check": {
+      "passed": 100,
+      "failed": 0
+    },
+    "Company::apply_reg_exp_check": {
+      "passed": 100,
+      "failed": 0
+    }
+  },
+  "source_file": "data/input/customers-100.csv",
+  "passed_file": "data/passed/CUSTOMERS_20260825_172822.csv",
+  "error_file": "data/dq_error/CUSTOMERS_20260825_172822.csv",
+  "run_ts": "20260825_172822"
+}

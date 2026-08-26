@@ -1,0 +1,5 @@
+Product Id,Product Name,Price,Category,DQ_FAILED_COLUMNS,DQ_ERROR_DETAILS
+P00004,Desk Lamp,24.999,Home,Price,"Price must be a valid decimal number (precision=None, scale=2)"
+P00006,,15.00,Kitchen,Product Name,Product Name must be between 2 and 50 characters long
+P0007,Backpack,45.00,Accessories,Product Id,Product Id must be 6-6 alphanumeric characters ([A-Za-z0-9])
+P00008,Keyboard,-5.00,Electronics,Price,"Price must be a valid number within [0, +inf]"

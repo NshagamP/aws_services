@@ -1,0 +1,29 @@
+{
+  "dataset": "PRODUCTS",
+  "total_rows": 10,
+  "passed_rows": 6,
+  "failed_rows": 4,
+  "checks_applied": 4,
+  "check_breakdown": {
+    "Product Id::apply_char_length_alphanumeric_check": {
+      "passed": 9,
+      "failed": 1
+    },
+    "Product Name::apply_char_length_check": {
+      "passed": 9,
+      "failed": 1
+    },
+    "Price::apply_numeric_check": {
+      "passed": 9,
+      "failed": 1
+    },
+    "Price::apply_decimal_check": {
+      "passed": 9,
+      "failed": 1
+    }
+  },
+  "source_file": "data/input/products-10.csv",
+  "passed_file": "data/passed/PRODUCTS_20260825_172822.csv",
+  "error_file": "data/dq_error/PRODUCTS_20260825_172822.csv",
+  "run_ts": "20260825_172822"
+}
